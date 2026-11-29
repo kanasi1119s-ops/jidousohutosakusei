@@ -55,6 +55,7 @@ test('設定のエクスポート→インポートを往復できる', async ({
 test('不正なJSONのインポートはエラー表示で壊れない', async ({ page }, testInfo) => {
   await page.goto('/')
   const bad = testInfo.outputPath('bad.json')
+  fs.mkdirSync(testInfo.outputDir, { recursive: true })
   fs.writeFileSync(bad, '{"year":"x"}')
   const [chooser] = await Promise.all([page.waitForEvent('filechooser'), page.click('#import-json')])
   await chooser.setFiles(bad)

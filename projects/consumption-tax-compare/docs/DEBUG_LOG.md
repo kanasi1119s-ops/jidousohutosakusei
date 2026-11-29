@@ -17,3 +17,8 @@
 
 ## Round 3（観点: クリーン環境・回帰）
 Round 3 の結果は `docs/REPORT.md` および日次レポートに記載（クリーン clone → `npm ci` → check/test/build/e2e、dist を HTTP 配信して確認）。
+
+### Round 3 詳細（観点: クリーン環境・回帰）
+| # | 問題 | 再現手順 | 重大度 | 対応 | 修正コミット | 再検証結果 |
+|---|---|---|---|---|---|---|
+| 1 | 新規cloneでは `test-results/` が無く、不正JSONのE2Eテストが ENOENT で失敗（開発機では以前の実行物が残り成功していた） | 新規clone → `npm ci` → `npx playwright test` | 中（テスト不備） | テスト内で `mkdirSync(outputDir, {recursive:true})` | 本コミット | 新規cloneで E2E 34件成功（下記） |

@@ -56,7 +56,7 @@ test('PC幅(1280px)でもレイアウトが崩れない', async ({ page }) => {
 test('文字化け文字(U+FFFD)が画面に含まれない', async ({ page }) => {
   await page.goto('/')
   const text = await page.locator('body').innerText()
-  expect(text.includes('�')).toBe(false)
+  expect(text.includes(String.fromCharCode(0xfffd))).toBe(false)
 })
 
 test('オフラインでもコア機能が動作する', async ({ page, context }) => {
