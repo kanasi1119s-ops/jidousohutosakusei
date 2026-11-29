@@ -1,0 +1,12 @@
+{
+  "name": "消費税 申告方式かんたん比較",
+  "short_name": "消費税比較",
+  "description": "本則・簡易課税・2割特例・3割特例の納付額を比べる、登録不要・オフライン対応のブラウザ完結ツール",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6fa",
+  "theme_color": "#2b4c8c",
+  "lang": "ja",
+  "icons": [{ "src": "./icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
