@@ -1,0 +1,43 @@
+:root{--bg:#f4f6fa;--fg:#1c2330;--panel:#fff;--line:#d5dbe6;--accent:#2b5fa8;--danger:#b3261e;--muted:#5b6678;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#141922;--fg:#e8ecf3;--panel:#1d2430;--line:#344056;--accent:#7fa8e6;--danger:#ff8a80;--muted:#9aa6bb}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;line-height:1.6}
+.top,.foot{max-width:1280px;margin:0 auto;padding:16px}
+h1{margin:0 0 4px;font-size:1.5rem}h2{font-size:1.1rem;margin:0 0 12px}
+.lead,.hint,.foot{color:var(--muted);font-size:.875rem}
+.layout{max-width:1280px;margin:0 auto;padding:0 16px;display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:960px){.layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wide{grid-column:1/-1}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:0 0 12px;padding:8px 12px 12px}
+legend{font-weight:700;padding:0 6px}
+.field{display:block;margin:8px 0}.field span{display:block;font-size:.8rem;color:var(--muted)}
+input,select,textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+.item{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;border-top:1px dashed var(--line);padding-top:6px;align-items:end}
+.item-name{grid-column:1/-1}
+button,.file-btn{font:inherit;padding:8px 14px;border:1px solid var(--accent);background:transparent;color:var(--accent);border-radius:6px;cursor:pointer}
+button.primary{background:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){button.primary{color:#0b1220}}
+button.danger{border-color:var(--danger);color:var(--danger)}button.small{padding:4px 8px;font-size:.8rem}
+.file-btn{display:inline-block}.file-btn input{display:none}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.status{min-height:1.5em;color:var(--accent);font-weight:700}
+.problems{color:var(--danger);font-size:.85rem;padding-left:1.2em}
+.sheet{background:#fff;color:#111;border:1px solid var(--line);padding:20px;overflow-x:auto;font-size:.85rem}
+.doc-title{text-align:center;font-size:1.5rem;letter-spacing:.5em;margin:0 0 12px}
+.doc-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.doc-head p,.doc-from p{margin:2px 0}.to-name{font-size:1.1rem;font-weight:700;border-bottom:1px solid #111}
+.doc-from{text-align:right;margin:12px 0}.from-name{font-weight:700}
+.doc-total{border-top:2px solid #111;border-bottom:2px solid #111;padding:6px 0;display:flex;justify-content:space-between}
+.doc-total strong{font-size:1.2rem}
+.doc-table,.list{width:100%;border-collapse:collapse;margin:12px 0}
+.doc-table th,.doc-table td,.list th,.list td{border:1px solid #bbb;padding:4px 6px;text-align:left}
+.list th,.list td{border-color:var(--line)}
+.doc-table th{background:#eef1f6}.num{text-align:right!important;white-space:nowrap}.sum td{font-weight:700}
+.small-note{font-size:.75rem;margin:0}.label{font-weight:700;margin:0}.pre{white-space:pre-wrap;margin:2px 0 8px}
+.row-actions{white-space:nowrap}
+@media print{
+  body{background:#fff}
+  .top,.foot,.panel:not(.preview-panel),.preview-panel h2{display:none!important}
+  .layout{display:block;padding:0}.preview-panel{border:0;padding:0}.sheet{border:0;padding:0}
+  @page{size:A4;margin:15mm}
+}
