@@ -1,0 +1,30 @@
+name: Build furusato-limit-planner (manual Pages deploy)
+
+# 手動実行のみ。GitHub Pages の有効化は人間が行う（docs/RELEASE.md 参照）。
+# 注意: 1リポジトリにつき Pages サイトは1つ。income-wall-simulator 用ワークフローと同時に使う場合は
+# 別リポジトリへ分離するか、ビルド成果物を1つのサイトにまとめること。
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/furusato-limit-planner
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: projects/furusato-limit-planner/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: furusato-limit-planner-dist
+          path: projects/furusato-limit-planner/dist
