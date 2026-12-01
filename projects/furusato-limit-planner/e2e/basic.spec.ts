@@ -63,7 +63,7 @@ test('CSVエクスポートがBOM付きUTF-8で日本語ヘッダーを含む', 
   const text = buf.toString('utf-8')
   expect(text).toContain('寄附日,自治体名,寄附金額(円),申請方法')
   expect(text).toContain('北海道札幌市')
-  expect(text).not.toContain('�')
+  expect(text).not.toContain(String.fromCharCode(0xfffd))
 })
 
 test('データのエクスポート/インポートを往復できる', async ({ page }) => {
