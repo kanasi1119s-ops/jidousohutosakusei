@@ -67,7 +67,7 @@ test('CSVがBOM付きUTF-8で日本語を含み、ファイル名は英数字', 
   const text = buf.toString('utf-8')
   expect(text).toContain('寄附日')
   expect(text).toContain('北海道上士幌町')
-  expect(text).not.toContain('�')
+  expect(text).not.toContain(String.fromCharCode(0xfffd))
 })
 
 test('JSONバックアップの往復で復元できる', async ({ page }) => {
