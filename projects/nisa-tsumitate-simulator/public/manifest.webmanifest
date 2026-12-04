@@ -1,0 +1,12 @@
+{
+  "name": "新NISA積立シミュレーター",
+  "short_name": "NISA積立",
+  "description": "毎月の積立額・想定年利・年数から将来の評価額とNISA枠の使い方を試算する、登録不要・オフライン対応のブラウザ完結ツール",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f5",
+  "theme_color": "#1f6f5c",
+  "lang": "ja",
+  "icons": [{ "src": "./icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
