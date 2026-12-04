@@ -1,6 +1,9 @@
 # バックログ
 
 ## 進行中プロジェクトの残タスク
+- nisa-tsumitate-simulator: 金融庁/国税庁の出典URL追記、人間の法務確認、つみたて/成長枠の別管理。
+- ふるさと納税シミュレーター: 令和8年度改正の一次情報を確認後、最優先で再検討（年内需要）。
+- income-wall-simulator: 令和8年度改正（基礎控除62万円等）の反映確認。
 - income-wall-simulator: 2026年10月の106万円の壁（月額賃金要件）撤廃など、税制改正大綱の確定版が出た際にしきい値定義（`src/thresholds.ts`）を更新する。
 - income-wall-simulator: 実際の公開判断（GitHub Pages有効化・public化）は人間が実施。
 
