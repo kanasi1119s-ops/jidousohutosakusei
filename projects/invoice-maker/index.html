@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>インボイス請求書メーカー</title>
+    <meta
+      name="description"
+      content="適格請求書（インボイス）の記載項目に沿って請求書を作成・印刷（PDF保存）できる、登録不要・オフライン対応のブラウザ完結ツールです。入力データは外部送信されません。"
+    />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#274c77" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'self'; form-action 'self'; connect-src 'self'"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <div class="no-print">
+        <h1>インボイス請求書メーカー</h1>
+        <p class="subtitle">適格請求書の記載項目に沿って、請求書を作って印刷（PDF保存）できます。</p>
+        <p class="privacy-badge">登録不要・入力内容はこの端末から外に送信されません・オフライン対応</p>
+
+        <form id="form" novalidate>
+          <fieldset>
+            <legend>発行者（あなた）</legend>
+            <label>氏名または名称<input id="issuerName" autocomplete="off" /></label>
+            <label>登録番号（T+13桁、免税事業者は空欄）<input id="regNo" placeholder="T1234567890123" autocomplete="off" /></label>
+            <label>住所<input id="issuerAddress" autocomplete="off" /></label>
+            <label>連絡先（電話・メール）<input id="issuerContact" autocomplete="off" /></label>
+            <label>振込先<textarea id="bank" rows="2"></textarea></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>請求書情報</legend>
+            <label>請求先の名称（「御中」は自動で付きます）<input id="clientName" autocomplete="off" /></label>
+            <label>請求書番号<input id="invNumber" placeholder="2026-001" autocomplete="off" /></label>
+            <label>発行日<input id="issueDate" type="date" /></label>
+            <label>取引年月日（役務の提供日・納品日）<input id="tradeDate" type="date" /></label>
+            <label>支払期限<input id="dueDate" type="date" /></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>明細</legend>
+            <div id="items"></div>
+            <button type="button" id="addItem">明細を追加</button>
+          </fieldset>
+
+          <fieldset>
+            <legend>計算設定</legend>
+            <label>金額の入力方法
+              <select id="priceMode">
+                <option value="exclusive">税抜で入力する</option>
+                <option value="inclusive">税込で入力する</option>
+              </select>
+            </label>
+            <label>端数処理
+              <select id="rounding">
+                <option value="floor">切り捨て</option>
+                <option value="round">四捨五入</option>
+                <option value="ceil">切り上げ</option>
+              </select>
+            </label>
+            <label class="check"><input id="withholding" type="checkbox" /> 報酬の源泉徴収税額を差し引く（税抜金額に対する10.21%等）</label>
+            <label>備考<textarea id="note" rows="2"></textarea></label>
+          </fieldset>
+          <div id="errors" role="alert" class="errors"></div>
+        </form>
+
+        <div class="actions">
+          <button type="button" id="print" class="primary">印刷 / PDFとして保存</button>
+          <button type="button" id="csv">明細CSVをダウンロード</button>
+          <button type="button" id="saveInvoice">この請求書を保存</button>
+          <button type="button" id="newInvoice">新しい請求書</button>
+        </div>
+
+        <details open>
+          <summary>保存した請求書</summary>
+          <ul id="savedList" class="saved"></ul>
+        </details>
+
+        <details>
+          <summary>バックアップ（JSON）</summary>
+          <p class="note">データはこのブラウザ内にのみ保存されます。ブラウザのデータ削除で消えるため、定期的にエクスポートしてください。</p>
+          <button type="button" id="exportJson">エクスポート</button>
+          <label class="file">インポート<input id="importJson" type="file" accept="application/json,.json" /></label>
+          <div id="importMsg" role="status"></div>
+        </details>
+      </div>
+
+      <section id="preview" aria-label="請求書プレビュー"></section>
+
+      <footer class="no-print">
+        <p class="disclaimer">
+          本ツールは請求書の作成補助です。税務上の取扱い・必要な記載事項は国税庁の公表情報（インボイス制度）や税理士等にご確認ください。計算結果の正確性は利用者の責任でご確認ください。
+        </p>
+        <p class="disclaimer">個人情報・取引情報を含め、入力内容はブラウザ内にのみ保存され、サーバーへは送信されません。</p>
+      </footer>
+    </div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

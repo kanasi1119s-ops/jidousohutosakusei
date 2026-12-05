@@ -1,0 +1,12 @@
+{
+  "name": "インボイス請求書メーカー",
+  "short_name": "請求書メーカー",
+  "description": "適格請求書の記載項目に沿って請求書を作成・印刷できる、登録不要・オフライン対応のブラウザ完結ツール",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f9",
+  "theme_color": "#274c77",
+  "lang": "ja",
+  "icons": [{ "src": "./icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
