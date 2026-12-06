@@ -1,6 +1,6 @@
 import './style.css'
 import { simulate, validateInput, type SimulatorInput } from './calc'
-import { SOURCE_NOTE, AS_OF } from './thresholds'
+import { SOURCE_NOTE, AS_OF, SOCIAL_WEEKLY_HOURS } from './thresholds'
 import { loadInput, saveInput, inputToJsonBlob, parseInputFromJsonText } from './storage'
 import { buildResultsCsvBlob, csvDownloadFileName } from './csv'
 
@@ -65,6 +65,7 @@ app.innerHTML = `
       </thead>
       <tbody id="result-body"></tbody>
     </table>
+    <p id="hours-note"></p>
   </div>
   <div class="disclaimer">
     <strong>免責事項:</strong>
@@ -79,6 +80,7 @@ app.innerHTML = `
 const form = document.getElementById('sim-form') as HTMLFormElement
 const errorsEl = document.getElementById('errors') as HTMLDivElement
 const summaryEl = document.getElementById('summary') as HTMLDivElement
+const hoursNoteEl = document.getElementById('hours-note') as HTMLParagraphElement
 const annualIncomeEl = document.getElementById('annual-income') as HTMLParagraphElement
 const resultBody = document.getElementById('result-body') as HTMLTableSectionElement
 const exportJsonBtn = document.getElementById('export-json') as HTMLButtonElement
@@ -133,7 +135,7 @@ function renderResult(input: SimulatorInput): void {
       const maxHours =
         r.maxWeeklyHoursToStayUnder === null ? '-' : `${r.maxWeeklyHoursToStayUnder.toFixed(1)}時間/週`
       return `<tr>
-        <td>${r.threshold.label}<br><small>${r.threshold.description}</small></td>
+        <td>${r.threshold.label}${r.threshold.confirmed ? '' : ' <span class="unconfirmed">要確認</span>'}<br><small>${r.threshold.description}</small></td>
         <td>${formatYen(r.thresholdYen)}</td>
         <td>${r.threshold.category === 'tax' ? '税金' : '社会保険'}</td>
         <td class="${statusClass}">${statusText}</td>
@@ -141,6 +143,11 @@ function renderResult(input: SimulatorInput): void {
       </tr>`
     })
     .join('')
+
+  hoursNoteEl.textContent =
+    input.hoursPerWeek >= SOCIAL_WEEKLY_HOURS
+      ? `週${input.hoursPerWeek}時間は、社会保険の短時間労働者の加入要件の目安（週${SOCIAL_WEEKLY_HOURS}時間以上）に該当します。勤務先の規模などの他の要件次第で加入対象になります。`
+      : `週${input.hoursPerWeek}時間は、社会保険の短時間労働者の加入要件の目安（週${SOCIAL_WEEKLY_HOURS}時間以上）を下回っています。`
 
   summaryEl.style.display = 'block'
   saveInput(input)

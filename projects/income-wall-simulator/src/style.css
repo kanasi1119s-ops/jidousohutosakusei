@@ -155,3 +155,12 @@ footer {
     color: #999;
   }
 }
+
+.unconfirmed {
+  display: inline-block;
+  padding: 0 0.4em;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font-size: 0.75em;
+  color: #a15c00;
+}

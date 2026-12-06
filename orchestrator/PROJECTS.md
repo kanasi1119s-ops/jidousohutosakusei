@@ -8,3 +8,4 @@
 | 日付 | プロジェクト名 | サイト形態 | パス | スコア | 状態 |
 |---|---|---|---|---|---|
 | 2026-09-23 | income-wall-simulator（年収の壁シミュレーター） | W1 | `projects/income-wall-simulator` | 21/25 | MVP完成 |
+| 2026-12-06 | income-wall-simulator（しきい値を令和8年度改正へ更新） | W1 | `projects/income-wall-simulator` | 21/25 | MVP完成（要確認項目あり） |

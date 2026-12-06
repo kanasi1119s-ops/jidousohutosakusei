@@ -76,3 +76,10 @@ test('スマホ幅(375px)で横スクロールが発生しない', async ({ page
   )
   expect(hasHorizontalScroll).toBe(false)
 })
+
+test('令和8年度改正: 178万円の壁と週20時間の判定が日本語で表示される', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('#result-body')).toContainText('178万円の壁')
+  await expect(page.locator('#result-body')).toContainText('要確認')
+  await expect(page.locator('#hours-note')).toContainText('週20時間以上')
+})

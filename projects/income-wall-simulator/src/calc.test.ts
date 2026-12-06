@@ -58,6 +58,21 @@ describe('simulate', () => {
   })
 })
 
+describe('thresholds（令和8年度改正反映）', () => {
+  it('所得税の壁は178万円、旧106万円は賃金要件撤廃済みの旧基準として残る', () => {
+    const r = simulate({ hourlyWageYen: 1500, hoursPerWeek: 20, weeksPerMonth: 4, otherAnnualIncomeYen: 0 })
+    const tax = r.results.find((x) => x.threshold.id === 'income-tax')!
+    expect(tax.thresholdYen).toBe(1780000)
+    expect(tax.threshold.confirmed).toBe(true)
+    expect(r.results.some((x) => x.threshold.id === 'spouse-160')).toBe(true)
+  })
+  it('しきい値は金額の昇順に並ぶ', () => {
+    const r = simulate({ hourlyWageYen: 1000, hoursPerWeek: 10, weeksPerMonth: 4, otherAnnualIncomeYen: 0 })
+    const ys = r.results.map((x) => x.thresholdYen)
+    expect([...ys].sort((a, b) => a - b)).toEqual(ys)
+  })
+})
+
 describe('validateInput', () => {
   it('負の時給を拒否する', () => {
     const errors = validateInput({
