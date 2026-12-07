@@ -1,0 +1,14 @@
+{
+  "name": "インボイス対応 請求書ジェネレーター",
+  "short_name": "請求書作成",
+  "description": "登録番号・税率別の消費税計算に対応した請求書を、登録不要・オフラインで作成できるブラウザ完結ツール",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f5",
+  "theme_color": "#2b4f8c",
+  "lang": "ja",
+  "icons": [
+    { "src": "./icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
