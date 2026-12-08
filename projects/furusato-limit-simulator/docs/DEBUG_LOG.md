@@ -13,4 +13,8 @@
 - オフライン再読み込み、リロード後の復元、JSON往復、スマホ幅375pxの横スクロールなし、CSV先頭3バイトEF BB BF、外部リクエスト0件を確認
 
 ## Round 3（観点: クリーン環境・回帰）
-（下記に結果を記載）
+| # | 問題 | 再現手順 | 重大度 | 対応 | 修正コミット | 再検証結果 |
+|---|---|---|---|---|---|---|
+| - | 検出なし | 新規cloneで README どおり `npm ci` → check → test → build → E2E | - | - | - | ユニット15件・E2E 32件成功、npm audit 0件 |
+- `dist/` を `python3 -m http.server` で配信し、index.html（`<meta charset="utf-8">`・`lang="ja"`）・sw.js が200で取得できることを確認
+- Round 1〜2 の修正後の回帰: 全テスト成功
