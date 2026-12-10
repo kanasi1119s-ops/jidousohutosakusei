@@ -1,0 +1,47 @@
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
+  background: #f5f7fa;
+  color: #1a1a1a;
+  line-height: 1.6;
+}
+#app { max-width: 900px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 1.4rem; margin-bottom: 0.25rem; }
+.subtitle { color: #555; font-size: 0.9rem; margin-top: 0; }
+.badge { display: inline-block; background: #e3ecf8; color: #1f4f8f; border-radius: 12px; padding: 2px 10px; font-size: 0.8rem; margin: 2px 4px 2px 0; }
+.panel { background: #fff; border: 1px solid #d9dee5; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.grid .wide { grid-column: 1 / -1; }
+label { display: flex; flex-direction: column; font-size: 0.85rem; gap: 4px; }
+input, select, textarea, button { font: inherit; padding: 8px; border: 1px solid #b8c0cc; border-radius: 6px; background: #fff; }
+button { cursor: pointer; }
+button.primary { background: #1f4f8f; color: #fff; border-color: #1f4f8f; }
+.file-btn { border: 1px solid #b8c0cc; border-radius: 6px; padding: 8px; cursor: pointer; flex-direction: row; font-size: 1rem; background: #fff; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.item-row > * { min-width: 0; width: 100%; }
+.item-row { display: grid; grid-template-columns: 3fr 1fr 1.5fr 1.3fr auto; gap: 6px; margin-bottom: 6px; }
+.errors { color: #b00020; white-space: pre-line; font-size: 0.9rem; margin-top: 8px; }
+.invoice table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.9rem; }
+.invoice th, .invoice td { border: 1px solid #c8ced6; padding: 6px 8px; text-align: left; }
+.invoice td.num, .invoice tfoot td { text-align: right; }
+.meta { text-align: right; font-size: 0.9rem; }
+.parties { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+.issuer { text-align: right; }
+.grand { font-size: 1.1rem; }
+.pre { white-space: pre-wrap; font-size: 0.9rem; margin-top: 8px; }
+.disclaimer { font-size: 0.8rem; color: #555; }
+@media (max-width: 600px) {
+  .item-row { grid-template-columns: 1fr 1fr; }
+  .item-row .i-name { grid-column: 1 / -1; }
+  .invoice { overflow-x: auto; }
+}
+@media print {
+  body { background: #fff; }
+  .no-print, header { display: none !important; }
+  .panel { border: none; padding: 0; }
+  #app { max-width: none; padding: 0; }
+}
+
+#add-item { margin: 4px 0 16px; }
