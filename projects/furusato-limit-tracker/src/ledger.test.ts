@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isValidDate, summarize, validateDonation, type Donation } from './ledger'
+import { isValidDate, mergeDonations, summarize, validateDonation, type Donation } from './ledger'
 
 const d = (date: string, name: string, amount: number, oneStop = false): Donation => ({
   id: `${date}-${name}`,
@@ -45,5 +45,18 @@ describe('validation', () => {
     expect(validateDonation({ date: '2026-01-01', municipality: '  ', amountYen: 5000 })).not.toBeNull()
     expect(validateDonation({ date: '2026-01-01', municipality: 'A市', amountYen: NaN })).not.toBeNull()
     expect(validateDonation({ date: '2026-01-01', municipality: 'A市', amountYen: 5000 })).toBeNull()
+  })
+})
+
+describe('mergeDonations', () => {
+  it('同じ内容の再読込は追加されない', () => {
+    const a = [d('2026-01-01', 'A市', 10000), d('2026-01-01', 'A市', 10000)]
+    const r = mergeDonations(a, a.map((x) => ({ ...x, id: 'n' + x.id })))
+    expect(r.added).toHaveLength(0)
+    expect(r.skipped).toBe(2)
+  })
+  it('既存より多い同一行は超過分だけ追加される', () => {
+    const r = mergeDonations([d('2026-01-01', 'A市', 10000)], [d('2026-01-01', 'A市', 10000), d('2026-01-01', 'A市', 10000)])
+    expect(r.added).toHaveLength(1)
   })
 })

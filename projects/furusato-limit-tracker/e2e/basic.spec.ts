@@ -164,3 +164,24 @@ test('オフライン（ネットワーク切断）でもコア機能が動作�
   await expect(page.locator('#total')).toHaveText('15,000円')
   await context.setOffline(false)
 })
+
+test('[Round2] 数値欄に文字を入れると警告が出る', async ({ page }) => {
+  await page.goto('/')
+  await page.fill('#salary', '5000000')
+  await page.fill('#dependents', 'abc')
+  await expect(page.locator('#input-error')).toContainText('扶養親族')
+  await page.fill('#dependents', '1')
+  await expect(page.locator('#input-error')).toHaveCount(0)
+})
+
+test('[Round2] 同じCSVを2回読み込んでも二重登録されない', async ({ page }) => {
+  await page.goto('/')
+  await addDonation(page, '2026-04-01', '再読込市', '10000')
+  const dl = page.waitForEvent('download')
+  await page.click('#export-csv')
+  const path = (await (await dl).path())!
+  const [c] = await Promise.all([page.waitForEvent('filechooser'), page.click('#import-csv')])
+  await c.setFiles(path)
+  await expect(page.locator('#io-message')).toContainText('0件')
+  await expect(page.locator('#total')).toHaveText('10,000円')
+})

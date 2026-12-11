@@ -1,7 +1,7 @@
 import './style.css'
 import { directLimit, estimateLimit, parseYenInput, type LimitResult } from './calc'
 import { buildDonationsCsvBlob, csvFileName, parseDonationsCsv } from './csv'
-import { newId, normalizeMunicipality, summarize, validateDonation, donationYear } from './ledger'
+import { mergeDonations, newId, normalizeMunicipality, summarize, validateDonation, donationYear } from './ledger'
 import {
   jsonFileName,
   loadState,
@@ -121,9 +121,21 @@ function currentLimit(): LimitResult | null {
   return readEstimate()
 }
 
+/** 入力欄のうち、空欄ではないのに数値として読めないものの名前を返す */
+function invalidFields(): string[] {
+  const checks: Array<[string, HTMLInputElement, boolean]> = state.mode === 'direct'
+    ? [['住民税の所得割額', direct, false]]
+    : [['給与収入', salary, false], ['社会保険料', social, true], ['扶養親族の人数', dependents, true], ['特定扶養親族の人数', specific, true], ['その他の所得控除', other, true]]
+  return checks.filter(([, el, _optional]) => el.value.trim() !== '' && parseYenInput(el.value) === null).map(([n]) => n)
+}
+
 function renderResult(): LimitResult | null {
   const r = currentLimit()
   result.replaceChildren()
+  const bad = invalidFields()
+  if (bad.length > 0) {
+    result.append(h('p', { class: 'warn', id: 'input-error', role: 'alert' }, `${bad.join('、')}は0以上の整数で入力してください（数字以外は計算に使われません）。`))
+  }
   if (!r) {
     result.append(h('p', { class: 'muted' }, state.mode === 'direct' ? '所得割額を入力すると目安が表示されます。' : '給与収入を入力すると目安が表示されます。'))
     return null
@@ -284,11 +296,11 @@ csvFile.addEventListener('change', async () => {
   if (!f) return
   try {
     if (f.size > 2_000_000) throw new Error('ファイルが大きすぎます。')
-    const added = parseDonationsCsv(await f.text())
+    const { added, skipped } = mergeDonations(state.donations, parseDonationsCsv(await f.text()))
     state.donations.push(...added)
     persist()
     refresh()
-    ioMessage.textContent = `${added.length}件の寄付記録を追加しました。`
+    ioMessage.textContent = `${added.length}件の寄付記録を追加しました。` + (skipped > 0 ? `（登録済みと同じ内容の${skipped}件は追加していません）` : '')
   } catch (e) {
     ioMessage.textContent = `CSVを読み込めませんでした: ${(e as Error).message}`
   }

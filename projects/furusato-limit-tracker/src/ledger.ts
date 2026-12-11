@@ -66,3 +66,20 @@ export function validateDonation(d: Partial<Donation>): string | null {
   if (d.amountYen > 100_000_000) return '寄附金額が大きすぎます（1億円以下）。'
   return null
 }
+
+/** 既存記録と完全に同じ内容の行は（個数を考慮して）取り込まない。再読込による二重登録を防ぐ */
+export function mergeDonations(existing: Donation[], imported: Donation[]): { added: Donation[]; skipped: number } {
+  const key = (d: Donation) => `${d.date}|${normalizeMunicipality(d.municipality)}|${d.amountYen}|${d.oneStop}`
+  const pool = new Map<string, number>()
+  for (const d of existing) pool.set(key(d), (pool.get(key(d)) ?? 0) + 1)
+  const added: Donation[] = []
+  let skipped = 0
+  for (const d of imported) {
+    const n = pool.get(key(d)) ?? 0
+    if (n > 0) {
+      pool.set(key(d), n - 1)
+      skipped++
+    } else added.push(d)
+  }
+  return { added, skipped }
+}
