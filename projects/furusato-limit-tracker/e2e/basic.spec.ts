@@ -90,7 +90,7 @@ test('CSVエクスポートはBOM付きUTF-8・英数字ファイル名で、読
   expect([buf[0], buf[1], buf[2]]).toEqual([0xef, 0xbb, 0xbf])
   const text = buf.toString('utf-8')
   expect(text).toContain('日付,自治体名,寄附金額(円),ワンストップ特例')
-  expect(text).not.toContain('�')
+  expect(text).not.toContain(String.fromCharCode(0xfffd))
 
   await page.click('#donation-rows button.danger')
   await expect(page.locator('#total')).toHaveText('0円')
