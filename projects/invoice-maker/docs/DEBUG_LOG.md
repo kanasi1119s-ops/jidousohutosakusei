@@ -18,3 +18,6 @@
 
 ## Round 3（観点: クリーン環境・回帰）
 Round 3 の結果は本ファイル末尾（実施後に追記）を参照。
+
+### Round 3 結果（2026-12-14 実施）
+新規 clone → README 手順（`npm ci` → `npm run check` → `npm test` → `npm run build` → `npm run test:e2e`）で全て成功（ユニット11件・E2E 20件＝10シナリオ×デスクトップ/モバイル）。ビルド成果物をサブディレクトリ（`/sub/`）で簡易HTTPサーバー配信し、HTML・JS・CSS・manifest が 200 で取得できることを確認。新規検出: 0件。
