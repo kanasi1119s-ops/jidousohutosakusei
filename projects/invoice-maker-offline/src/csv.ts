@@ -3,7 +3,7 @@ import { normalizeNumberText } from './normalize'
 import type { DocState, DocType, LineItem, TaxRate } from './types'
 import { newId } from './storage'
 
-const UTF8_BOM = '﻿'
+const UTF8_BOM = '\uFEFF'
 
 export const DOC_TYPE_LABEL: Record<DocType, string> = {
   invoice: '請求書',
@@ -53,7 +53,7 @@ export function safeFileName(doc: DocState, ext: string): string {
 }
 
 export function parseCsvRows(text: string): string[][] {
-  const t = text.replace(/^﻿/, '')
+  const t = text.replace(/^\uFEFF/, '')
   const rows: string[][] = []
   let row: string[] = []
   let field = ''

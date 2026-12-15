@@ -66,7 +66,7 @@ test('CSVがBOM付きUTF-8で日本語を含み、ファイル名が英数字の
   const text = buf.toString('utf-8')
   expect(text).toContain('書類種別,書類番号,発行日,品名')
   expect(text).toContain('ウェブサイト制作')
-  expect(text).not.toContain('�')
+  expect(text).not.toContain(String.fromCharCode(0xfffd))
 })
 
 test('履歴に保存して開き直せる', async ({ page }) => {

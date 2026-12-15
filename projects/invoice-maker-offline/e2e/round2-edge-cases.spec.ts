@@ -55,7 +55,7 @@ test('バックアップJSONのエクスポート→全削除→インポート�
   const file = await download.path()
   const text = fs.readFileSync(file!, 'utf-8')
   expect(text).toContain('往復テスト')
-  expect(text).not.toContain('�')
+  expect(text).not.toContain(String.fromCharCode(0xfffd))
 
   page.once('dialog', (d) => d.accept())
   await page.click('#clear-data')

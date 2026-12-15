@@ -147,7 +147,7 @@ export function appDataToJsonBlob(data: AppData): Blob {
 }
 
 export function parseAppDataText(text: string): AppData {
-  const clean = text.replace(/^﻿/, '')
+  const clean = text.replace(/^\uFEFF/, '')
   let parsed: unknown
   try {
     parsed = JSON.parse(clean)

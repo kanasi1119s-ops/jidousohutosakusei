@@ -42,7 +42,7 @@ describe('JSONバックアップ', () => {
     d.issuer.name = '日本語の名前'
     const text = await blobText(appDataToJsonBlob(d))
     expect(parseAppDataText(text).issuer.name).toBe('日本語の名前')
-    expect(parseAppDataText('﻿' + text).issuer.name).toBe('日本語の名前')
+    expect(parseAppDataText('\uFEFF' + text).issuer.name).toBe('日本語の名前')
   })
   it('不正な形式は拒否し、不正な値は安全な値に置き換える', () => {
     expect(() => parseAppDataText('[]')).toThrow()
