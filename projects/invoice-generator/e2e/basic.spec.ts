@@ -14,7 +14,7 @@ test('日本語の見出し・ボタンが正しく表示される', async ({ pa
   await expect(page.locator('#btn-print')).toHaveText('印刷 / PDF保存')
   await expect(page.locator('.disclaimer')).toContainText('税務・法律上の助言ではありません')
   const html = await page.content()
-  expect(html).not.toContain('�')
+  expect(html).not.toContain('\uFFFD')
 })
 
 test('明細を入力すると税率ごとの消費税と合計がプレビューに反映される', async ({ page }) => {
