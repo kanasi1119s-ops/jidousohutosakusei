@@ -1,0 +1,439 @@
+:root {
+  color-scheme: light;
+  --primary: #2b4c7e;
+  --primary-soft: #e8eef7;
+  --danger: #a33a3a;
+  --border: #cfd6e0;
+  --bg: #f6f7f9;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Hiragino Sans',
+    'Hiragino Kaku Gothic ProN',
+    'Noto Sans JP',
+    'Yu Gothic UI',
+    Meiryo,
+    sans-serif;
+  background: var(--bg);
+  color: #1a1a1a;
+  line-height: 1.6;
+}
+#app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+}
+.hidden {
+  display: none;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+h1 {
+  font-size: 1.5rem;
+  margin: 0 0 0.25rem;
+}
+h2 {
+  font-size: 1.1rem;
+  margin: 0 0 12px;
+}
+h3 {
+  font-size: 1rem;
+  margin: 16px 0 8px;
+}
+.subtitle {
+  color: #555;
+  font-size: 0.9rem;
+  margin: 0 0 8px;
+}
+.badge {
+  display: inline-block;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  margin: 4px 4px 12px 0;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: 260px minmax(0, 1fr);
+    align-items: start;
+  }
+}
+.panel {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+@media (min-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .grid .wide {
+    grid-column: 1 / -1;
+  }
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.field.check {
+  justify-content: flex-end;
+}
+label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+input,
+select,
+textarea {
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+  width: 100%;
+  background: #fff;
+  min-width: 0;
+}
+input[type='checkbox'] {
+  width: auto;
+}
+input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+button {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+button.secondary {
+  background: #fff;
+  color: var(--primary);
+}
+button.danger {
+  background: #fff;
+  color: var(--danger);
+  border-color: var(--danger);
+}
+button.small {
+  padding: 6px 10px;
+  font-size: 0.85rem;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #f0b429;
+  outline-offset: 1px;
+}
+.actions,
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.stack {
+  flex-direction: column;
+  align-items: stretch;
+}
+.hint {
+  color: #555;
+  font-size: 0.8rem;
+}
+.invoice-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0;
+  max-height: 320px;
+  overflow: auto;
+}
+.list-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  color: #1a1a1a;
+  border: 1px solid var(--border);
+  margin-bottom: 6px;
+}
+.list-item.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.li-title {
+  display: block;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.li-meta {
+  display: block;
+  font-size: 0.8rem;
+  color: #555;
+}
+.table-wrap {
+  overflow-x: auto;
+}
+table.items {
+  width: 100%;
+  border-collapse: collapse;
+}
+table.items th,
+table.items td {
+  padding: 4px;
+  text-align: left;
+  vertical-align: middle;
+}
+table.items th {
+  font-size: 0.8rem;
+  color: #555;
+}
+table.items td.num {
+  text-align: right;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  table.items thead {
+    display: none;
+  }
+  table.items,
+  table.items tbody,
+  table.items tr,
+  table.items td {
+    display: block;
+    width: 100%;
+  }
+  table.items tr {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px;
+    margin-bottom: 10px;
+  }
+  table.items td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.75rem;
+    color: #555;
+  }
+  table.items td[data-label='金額'] {
+    text-align: right;
+  }
+}
+.warnings:not(:empty) {
+  background: #fff8e1;
+  border: 1px solid #f0b429;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+.warnings h2 {
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+.warnings ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+.app-footer {
+  color: #555;
+  font-size: 0.8rem;
+  margin-top: 24px;
+}
+
+/* ---- 請求書プレビュー（画面・印刷共通） ---- */
+.sheet {
+  background: #fff;
+  color: #111;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 20px;
+  overflow-wrap: anywhere;
+}
+.sheet-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.sheet-title {
+  font-size: 1.8rem;
+  letter-spacing: 0.6em;
+  margin: 0;
+}
+.sheet-meta {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.sheet-meta div {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+.sheet-meta dt {
+  color: #555;
+}
+.sheet-meta dd {
+  margin: 0;
+}
+.sheet-parties {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin: 16px 0;
+}
+@media (min-width: 600px) {
+  .sheet-parties {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.sheet-parties p {
+  margin: 2px 0;
+}
+.client-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  border-bottom: 1px solid #111;
+  padding-bottom: 2px;
+}
+.bill-label {
+  margin-top: 12px !important;
+  font-size: 0.85rem;
+}
+.bill-amount {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+.issuer {
+  font-size: 0.9rem;
+}
+.issuer-name {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.sheet-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  font-size: 0.9rem;
+}
+.sheet-table th,
+.sheet-table td {
+  border: 1px solid #888;
+  padding: 4px 6px;
+  text-align: left;
+}
+.sheet-table th {
+  background: #eef1f6;
+}
+.sheet-table .num {
+  text-align: right;
+  white-space: nowrap;
+}
+.small-note {
+  font-size: 0.8rem;
+  margin: 4px 0 0;
+}
+.totals {
+  margin: 12px 0 0 auto;
+  border-collapse: collapse;
+  min-width: 260px;
+}
+.totals th,
+.totals td {
+  border: 1px solid #888;
+  padding: 4px 8px;
+}
+.totals th {
+  text-align: left;
+  background: #eef1f6;
+  font-weight: 600;
+}
+.totals td {
+  text-align: right;
+  white-space: nowrap;
+}
+.totals .grand th,
+.totals .grand td {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.sheet-block {
+  margin-top: 16px;
+  font-size: 0.9rem;
+}
+.sheet-block h3 {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+}
+.sheet-block p {
+  margin: 0;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  body {
+    background: #fff;
+  }
+  #app {
+    padding: 0;
+    max-width: none;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .layout {
+    display: block;
+  }
+  .sheet {
+    border: none;
+    padding: 0;
+  }
+}
+
+/* Round 2 修正: 税率セレクトの文言切れ・削除ボタンの折り返しを防ぐ */
+table.items select {
+  min-width: 9.5em;
+}
+table.items button {
+  white-space: nowrap;
+}
