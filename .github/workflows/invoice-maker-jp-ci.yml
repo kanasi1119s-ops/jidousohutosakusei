@@ -1,0 +1,32 @@
+name: invoice-maker-jp CI
+
+on:
+  push:
+    branches: ['**']
+    paths:
+      - 'projects/invoice-maker-jp/**'
+      - '.github/workflows/invoice-maker-jp-ci.yml'
+  pull_request:
+    paths:
+      - 'projects/invoice-maker-jp/**'
+
+defaults:
+  run:
+    working-directory: projects/invoice-maker-jp
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: projects/invoice-maker-jp/package-lock.json
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
