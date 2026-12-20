@@ -8,3 +8,4 @@
 | 日付 | プロジェクト名 | サイト形態 | パス | スコア | 状態 |
 |---|---|---|---|---|---|
 | 2026-09-23 | income-wall-simulator（年収の壁シミュレーター） | W1 | `projects/income-wall-simulator` | 21/25 | MVP完成 |
+| 2026-12-20 | consumption-tax-compare（消費税 納付額比較） | W1 | `projects/consumption-tax-compare` | 21/25 | MVP完成（制度設定の一次情報確認待ち） |
