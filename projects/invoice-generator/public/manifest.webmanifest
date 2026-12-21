@@ -1,0 +1,12 @@
+{
+  "name": "請求書ジェネレーター",
+  "short_name": "請求書",
+  "description": "登録不要・オフライン対応。入力データがブラウザから出ない請求書作成ツール",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f5",
+  "theme_color": "#2a5d9f",
+  "lang": "ja",
+  "icons": [{ "src": "./icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
