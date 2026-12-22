@@ -1,6 +1,6 @@
 import './style.css'
 import { simulate, validateInput, type SimulatorInput } from './calc'
-import { SOURCE_NOTE, AS_OF } from './thresholds'
+import { SOURCE_NOTE, AS_OF, SOCIAL_WEEKLY_HOURS, TARGET_YEAR_LABEL } from './thresholds'
 import { loadInput, saveInput, inputToJsonBlob, parseInputFromJsonText } from './storage'
 import { buildResultsCsvBlob, csvDownloadFileName } from './csv'
 
@@ -19,6 +19,7 @@ if (!app) {
 app.innerHTML = `
   <h1>年収の壁シミュレーター</h1>
   <p class="subtitle">時給と労働時間から、税金・社会保険の「年収の壁」までの余裕を試算します。</p>
+  <p class="subtitle">対象: ${TARGET_YEAR_LABEL}</p>
   <div>
     <span class="privacy-badge">登録不要</span>
     <span class="privacy-badge">入力データは外部送信されません</span>
@@ -38,7 +39,7 @@ app.innerHTML = `
       <input type="number" id="weeksPerMonth" name="weeksPerMonth" min="0.1" step="0.001" required />
     </div>
     <div class="field">
-      <label for="otherAnnualIncomeYen">その他の年間収入（円・副業など、0でも可）</label>
+      <label for="otherAnnualIncomeYen">その他の年間給与収入（円・掛け持ちのバイトなど、0でも可）</label>
       <input type="number" id="otherAnnualIncomeYen" name="otherAnnualIncomeYen" min="0" step="1" required />
     </div>
     <div class="errors" id="errors" role="alert"></div>
@@ -65,11 +66,12 @@ app.innerHTML = `
       </thead>
       <tbody id="result-body"></tbody>
     </table>
+    <p id="hours-note"></p>
   </div>
   <div class="disclaimer">
     <strong>免責事項:</strong>
     本ツールは一般的な試算を簡易に行うものであり、税務・社会保険・法律上の助言に代わるものではありません。
-    実際の判定は勤務先の規模・雇用契約・扶養状況・各種控除の適用状況等により異なります。
+    給与以外の収入（事業・雑所得など）がある場合は判定が異なります。実際の判定は勤務先の規模・雇用契約・扶養状況・各種控除の適用状況等により異なります。
     ${SOURCE_NOTE}
     重要な判断の前には、国税庁・厚生労働省の最新の公表情報、または税理士・社会保険労務士など専門家にご確認ください。
   </div>
@@ -79,6 +81,7 @@ app.innerHTML = `
 const form = document.getElementById('sim-form') as HTMLFormElement
 const errorsEl = document.getElementById('errors') as HTMLDivElement
 const summaryEl = document.getElementById('summary') as HTMLDivElement
+const hoursNoteEl = document.getElementById('hours-note') as HTMLParagraphElement
 const annualIncomeEl = document.getElementById('annual-income') as HTMLParagraphElement
 const resultBody = document.getElementById('result-body') as HTMLTableSectionElement
 const exportJsonBtn = document.getElementById('export-json') as HTMLButtonElement
@@ -90,10 +93,15 @@ let lastResult: ReturnType<typeof simulate> | null = null
 
 function readFormInput(): SimulatorInput {
   const data = new FormData(form)
+  // 空欄は0ではなく未入力（NaN）として扱い、エラーを表示する（その他の収入だけは空欄=0）
+  const required = (name: string): number => {
+    const value = String(data.get(name) ?? '').trim()
+    return value === '' ? Number.NaN : Number(value)
+  }
   return {
-    hourlyWageYen: Number(data.get('hourlyWageYen')),
-    hoursPerWeek: Number(data.get('hoursPerWeek')),
-    weeksPerMonth: Number(data.get('weeksPerMonth')),
+    hourlyWageYen: required('hourlyWageYen'),
+    hoursPerWeek: required('hoursPerWeek'),
+    weeksPerMonth: required('weeksPerMonth'),
     otherAnnualIncomeYen: Number(data.get('otherAnnualIncomeYen')),
   }
 }
@@ -129,18 +137,24 @@ function renderResult(input: SimulatorInput): void {
   resultBody.innerHTML = result.results
     .map((r) => {
       const statusClass = r.status === 'over' ? 'status-over' : 'status-under'
-      const statusText = r.status === 'over' ? '超過' : '未満'
+      const statusText = r.status === 'over' ? '超過' : '範囲内'
       const maxHours =
         r.maxWeeklyHoursToStayUnder === null ? '-' : `${r.maxWeeklyHoursToStayUnder.toFixed(1)}時間/週`
       return `<tr>
-        <td>${r.threshold.label}<br><small>${r.threshold.description}</small></td>
-        <td>${formatYen(r.thresholdYen)}</td>
-        <td>${r.threshold.category === 'tax' ? '税金' : '社会保険'}</td>
-        <td class="${statusClass}">${statusText}</td>
-        <td>${maxHours}</td>
+        <td>${r.threshold.label}${r.threshold.confirmed ? '' : ' <span class="unconfirmed">要確認</span>'}<br><small>${r.threshold.description}</small></td>
+        <td data-label="金額">${formatYen(r.thresholdYen)}</td>
+        <td data-label="区分">${r.threshold.category === 'tax' ? '税金' : '社会保険'}</td>
+        <td class="${statusClass}" data-label="状態">${statusText}</td>
+        <td data-label="週あたり上限の目安">${maxHours}</td>
       </tr>`
     })
     .join('')
+
+  const hoursMessage =
+    input.hoursPerWeek >= SOCIAL_WEEKLY_HOURS
+      ? `週${input.hoursPerWeek}時間は、社会保険の短時間労働者の加入要件の目安（週${SOCIAL_WEEKLY_HOURS}時間以上）に該当します。従業員51人以上の勤務先で学生でないことなど、他の要件を満たすと加入対象になります。`
+      : `週${input.hoursPerWeek}時間は、社会保険の短時間労働者の加入要件の目安（週${SOCIAL_WEEKLY_HOURS}時間以上）を下回っています。`
+  hoursNoteEl.textContent = `${hoursMessage}いわゆる「106万円の壁」（月額8.8万円の賃金要件）は2026年10月に撤廃されました。`
 
   summaryEl.style.display = 'block'
   saveInput(input)

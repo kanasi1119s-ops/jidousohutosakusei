@@ -44,7 +44,8 @@ export function validateInput(input: SimulatorInput): string[] {
 export function simulate(input: SimulatorInput): SimulationResult {
   const annualHours = input.hoursPerWeek * input.weeksPerMonth * 12
   const annualWageIncome = input.hourlyWageYen * annualHours
-  const annualIncomeYen = annualWageIncome + input.otherAnnualIncomeYen
+  // 浮動小数点の誤差で境界値の判定がずれないよう、円単位に丸める
+  const annualIncomeYen = Math.round(annualWageIncome + input.otherAnnualIncomeYen)
   const monthlyIncomeYen = annualIncomeYen / 12
 
   const annualHourlyCapacity = input.hourlyWageYen * input.weeksPerMonth * 12
@@ -52,14 +53,17 @@ export function simulate(input: SimulatorInput): SimulationResult {
   const results: ThresholdResult[] = THRESHOLDS.map((threshold) => {
     const thresholdYen = threshold.manYen * 10000
     const diffYen = thresholdYen - annualIncomeYen
-    const status: 'over' | 'under' = diffYen < 0 ? 'over' : 'under'
+    const status: 'over' | 'under' = diffYen < 0 || (threshold.exclusive === true && diffYen === 0) ? 'over' : 'under'
 
     let maxWeeklyHoursToStayUnder: number | null = null
     if (annualHourlyCapacity > 0) {
       const maxAnnualWageBudget = thresholdYen - input.otherAnnualIncomeYen
       if (maxAnnualWageBudget > 0) {
         const maxAnnualHours = maxAnnualWageBudget / input.hourlyWageYen
-        maxWeeklyHoursToStayUnder = maxAnnualHours / (input.weeksPerMonth * 12)
+        // 切り上げ表示で壁を超えないよう、小数第1位で切り捨てる（「未満」の壁は1円分手前で計算）
+        const hours = maxAnnualHours / (input.weeksPerMonth * 12)
+        const margin = threshold.exclusive === true ? 1 / (input.hourlyWageYen * input.weeksPerMonth * 12) : 0
+        maxWeeklyHoursToStayUnder = Math.floor((hours - margin) * 10 + 1e-9) / 10
       } else {
         maxWeeklyHoursToStayUnder = 0
       }

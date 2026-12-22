@@ -1,4 +1,4 @@
-const CACHE_NAME = 'income-wall-simulator-v1'
+const CACHE_NAME = 'income-wall-simulator-v3'
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg']
 
 self.addEventListener('install', (event) => {

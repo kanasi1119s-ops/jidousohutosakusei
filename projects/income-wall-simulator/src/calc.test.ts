@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { simulate, validateInput } from './calc'
 import { buildResultsCsv } from './csv'
+import { parseInputFromJsonText } from './storage'
 
 describe('simulate', () => {
   it('計算した年収がしきい値と正しく比較される', () => {
@@ -17,7 +18,7 @@ describe('simulate', () => {
     expect(under130.status).toBe('under') // 130万円は下回っている（125万円強）
 
     const over100 = result.results.find((r) => r.threshold.id === 'resident-tax')!
-    expect(over100.status).toBe('over') // 100万円は超えている
+    expect(over100.status).toBe('over') // 119万円は超えている
   })
 
   it('年収0の場合はすべてのしきい値を下回る', () => {
@@ -41,9 +42,9 @@ describe('simulate', () => {
       otherAnnualIncomeYen: 0,
     })
     const threshold = result.results.find((r) => r.threshold.id === 'resident-tax')!
-    // 100万円 / (1000円 * 4週 * 12ヶ月) = 20.83時間/週
+    // 119万円 / (1000円 * 4週 * 12ヶ月) = 24.79時間/週 → 切り捨てて24.7
     expect(threshold.maxWeeklyHoursToStayUnder).not.toBeNull()
-    expect(threshold.maxWeeklyHoursToStayUnder!).toBeCloseTo(20.833, 2)
+    expect(threshold.maxWeeklyHoursToStayUnder!).toBe(24.7)
   })
 
   it('その他収入だけでしきい値を超える場合は上限時間が0になる', () => {
@@ -55,6 +56,23 @@ describe('simulate', () => {
     })
     const threshold = result.results.find((r) => r.threshold.id === 'resident-tax')!
     expect(threshold.maxWeeklyHoursToStayUnder).toBe(0)
+  })
+})
+
+describe('thresholds（令和8年度改正反映）', () => {
+  it('2026年分の金額（119/130/136/169/178/207万円）を表示し、撤廃済みの106万円は出さない', () => {
+    const r = simulate({ hourlyWageYen: 1500, hoursPerWeek: 20, weeksPerMonth: 4, otherAnnualIncomeYen: 0 })
+    const tax = r.results.find((x) => x.threshold.id === 'income-tax')!
+    expect(tax.thresholdYen).toBe(1780000)
+    expect(tax.threshold.confirmed).toBe(true)
+    expect(r.results.map((x) => x.thresholdYen)).toEqual(
+      [1190000, 1300000, 1360000, 1690000, 1780000, 2070000],
+    )
+  })
+  it('しきい値は金額の昇順に並ぶ', () => {
+    const r = simulate({ hourlyWageYen: 1000, hoursPerWeek: 10, weeksPerMonth: 4, otherAnnualIncomeYen: 0 })
+    const ys = r.results.map((x) => x.thresholdYen)
+    expect([...ys].sort((a, b) => a - b)).toEqual(ys)
   })
 })
 
@@ -102,5 +120,43 @@ describe('buildResultsCsv (文字化け対策)', () => {
     expect(csv.charCodeAt(0)).toBe(0xfeff) // BOM
     expect(csv).toContain('しきい値名')
     expect(csv).toContain('\r\n')
+  })
+})
+
+
+describe('境界値', () => {
+  const at = (otherAnnualIncomeYen: number) =>
+    simulate({ hourlyWageYen: 1000, hoursPerWeek: 0, weeksPerMonth: 4, otherAnnualIncomeYen }).results
+  const statusOf = (yen: number, id: string) => at(yen).find((r) => r.threshold.id === id)!.status
+
+  it('130万円ちょうどは扶養の条件（未満）を満たさず超過になる', () => {
+    expect(statusOf(1_299_999, 'social-130')).toBe('under')
+    expect(statusOf(1_300_000, 'social-130')).toBe('over')
+  })
+
+  it('税の壁は金額ちょうどなら範囲内、1円超えると超過', () => {
+    for (const [id, yen] of [['spouse-136', 1_360_000], ['income-tax', 1_780_000], ['spouse-207', 2_070_000]] as const) {
+      expect(statusOf(yen, id)).toBe('under')
+      expect(statusOf(yen + 1, id)).toBe('over')
+    }
+  })
+
+  it('週あたり上限時間の目安で働いても、どの壁も超えない', () => {
+    for (const hourlyWageYen of [951, 1000, 1163, 1250, 1300, 2083]) {
+      for (const weeksPerMonth of [4, 4.345]) {
+        const base = { hourlyWageYen, weeksPerMonth, otherAnnualIncomeYen: 0, hoursPerWeek: 0 }
+        for (const r of simulate(base).results) {
+          const again = simulate({ ...base, hoursPerWeek: r.maxWeeklyHoursToStayUnder! })
+          expect(again.results.find((x) => x.threshold.id === r.threshold.id)!.status).toBe('under')
+        }
+      }
+    }
+  })
+})
+
+describe('parseInputFromJsonText', () => {
+  it('nullや数値でない値は日本語のエラーになる', () => {
+    expect(() => parseInputFromJsonText('null')).toThrow('形式が不正')
+    expect(() => parseInputFromJsonText('{"hourlyWageYen":"1000"}')).toThrow('形式が不正')
   })
 })

@@ -55,3 +55,17 @@ test('オフライン（ネットワーク切断）でもコア機能が動作�
 
   await context.setOffline(false)
 })
+
+test('壊れたJSONや形式違いのインポートは日本語のエラーになり、入力は残る', async ({ page }) => {
+  await page.goto('/')
+  await page.fill('#hourlyWageYen', '1234')
+  for (const content of ['{壊れたJSON', 'null', '{"hourlyWageYen":"abc"}']) {
+    await page.setInputFiles('#import-file', {
+      name: 'bad.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(content, 'utf-8'),
+    })
+    await expect(page.locator('#errors')).toContainText('形式が不正')
+    await expect(page.locator('#hourlyWageYen')).toHaveValue('1234')
+  }
+})

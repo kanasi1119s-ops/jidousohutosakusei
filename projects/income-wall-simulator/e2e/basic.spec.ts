@@ -76,3 +76,27 @@ test('スマホ幅(375px)で横スクロールが発生しない', async ({ page
   )
   expect(hasHorizontalScroll).toBe(false)
 })
+
+test('令和8年度改正: 178万円の壁と週20時間の判定が日本語で表示される', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('#result-body')).toContainText('178万円の壁')
+  await expect(page.locator('#result-body')).toContainText('要確認')
+  await expect(page.locator('#hours-note')).toContainText('週20時間以上')
+})
+
+test('2026年分の金額と対象年、106万円撤廃の案内が表示される', async ({ page }) => {
+  await page.goto('/')
+  for (const label of ['119万円の壁', '136万円の壁', '169万円の壁', '207万円の壁']) {
+    await expect(page.locator('#result-body')).toContainText(label)
+  }
+  await expect(page.locator('#result-body')).not.toContainText('106万円の壁')
+  await expect(page.locator('.subtitle').last()).toContainText('対象: 2026年（令和8年）')
+  await expect(page.locator('#hours-note')).toContainText('撤廃されました')
+})
+
+test('週の労働時間が空欄なら0扱いせずエラーになる', async ({ page }) => {
+  await page.goto('/')
+  await page.fill('#hoursPerWeek', '')
+  await page.click('button[type="submit"]')
+  await expect(page.locator('#errors')).toContainText('週の労働時間')
+})

@@ -15,7 +15,7 @@ export function buildResultsCsv(result: SimulationResult): string {
     r.threshold.label,
     String(r.thresholdYen),
     r.threshold.category === 'tax' ? '税金' : '社会保険',
-    r.status === 'over' ? '超過' : '未満',
+    r.status === 'over' ? '超過' : '範囲内',
     String(Math.round(r.diffYen)),
     r.maxWeeklyHoursToStayUnder === null ? '-' : r.maxWeeklyHoursToStayUnder.toFixed(1),
   ])

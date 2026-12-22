@@ -20,7 +20,7 @@ export default defineConfig({
     target: 'es2020',
   },
   test: {
-    environment: 'jsdom',
+    environment: 'node',
     include: ['src/**/*.test.ts'],
   },
 })

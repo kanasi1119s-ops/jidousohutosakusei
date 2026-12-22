@@ -35,8 +35,16 @@ export function inputToJsonBlob(input: SimulatorInput): Blob {
 }
 
 export function parseInputFromJsonText(text: string): SimulatorInput {
-  const parsed = JSON.parse(text)
+  let parsed
+  try {
+    parsed = JSON.parse(text)
+  } catch {
+    throw new Error('インポートしたファイルの形式が不正です（JSONとして読み取れません）。')
+  }
   const required = ['hourlyWageYen', 'hoursPerWeek', 'weeksPerMonth', 'otherAnnualIncomeYen']
+  if (typeof parsed !== 'object' || parsed === null) {
+    throw new Error('インポートしたファイルの形式が不正です。')
+  }
   for (const key of required) {
     if (typeof parsed[key] !== 'number') {
       throw new Error(`インポートしたファイルの形式が不正です（${key} が数値ではありません）。`)
