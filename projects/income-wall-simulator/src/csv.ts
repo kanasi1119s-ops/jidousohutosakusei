@@ -10,7 +10,7 @@ function escapeCsvField(value: string): string {
 }
 
 export function buildResultsCsv(result: SimulationResult): string {
-  const header = ['しきい値名', '金額(円)', '区分', '状態', '差額(円)', '週あたり上限時間(目安)']
+  const header = ['しきい値名', '金額(円)', '区分', '状態', '差額(円)', '週あたり上限時間(目安)', '対象年(収入)']
   const rows = result.results.map((r) => [
     r.threshold.label,
     String(r.thresholdYen),
@@ -18,6 +18,7 @@ export function buildResultsCsv(result: SimulationResult): string {
     r.status === 'over' ? '超過' : '範囲内',
     String(Math.round(r.diffYen)),
     r.maxWeeklyHoursToStayUnder === null ? '-' : r.maxWeeklyHoursToStayUnder.toFixed(1),
+    String(result.year),
   ])
 
   const lines = [header, ...rows].map((cols) => cols.map(escapeCsvField).join(','))

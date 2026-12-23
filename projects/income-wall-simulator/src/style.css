@@ -61,7 +61,8 @@ label {
   font-weight: 600;
   font-size: 0.9rem;
 }
-input[type='number'] {
+input[type='number'],
+select {
   padding: 10px;
   border: 1px solid #ccc;
   border-radius: 8px;
@@ -141,7 +142,8 @@ footer {
     background: #1e2126;
     box-shadow: none;
   }
-  input[type='number'] {
+  input[type='number'],
+select {
     background: #14161a;
     border-color: #444;
     color: #eee;
@@ -194,4 +196,12 @@ footer {
     color: #555;
     font-weight: normal;
   }
+}
+.year-warning {
+  border: 1px solid #b45309;
+  border-radius: 8px;
+  padding: 10px;
+  color: #7c2d12;
+  background: #fff7ed;
+  font-size: 0.9rem;
 }

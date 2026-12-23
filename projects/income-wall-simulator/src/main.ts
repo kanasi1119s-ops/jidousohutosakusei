@@ -1,6 +1,16 @@
 import './style.css'
 import { simulate, validateInput, type SimulatorInput } from './calc'
-import { SOURCE_NOTE, AS_OF, SOCIAL_WEEKLY_HOURS, TARGET_YEAR_LABEL } from './thresholds'
+import {
+  AS_OF,
+  SOCIAL_WEEKLY_HOURS,
+  INCOME_YEARS,
+  companySizeNote,
+  defaultIncomeYear,
+  isAfterSupportedYears,
+  sourceNote,
+  yearLabel,
+  type IncomeYear,
+} from './thresholds'
 import { loadInput, saveInput, inputToJsonBlob, parseInputFromJsonText } from './storage'
 import { buildResultsCsvBlob, csvDownloadFileName } from './csv'
 
@@ -19,13 +29,20 @@ if (!app) {
 app.innerHTML = `
   <h1>年収の壁シミュレーター</h1>
   <p class="subtitle">時給と労働時間から、税金・社会保険の「年収の壁」までの余裕を試算します。</p>
-  <p class="subtitle">対象: ${TARGET_YEAR_LABEL}</p>
+  <p class="subtitle" id="target-year"></p>
   <div>
     <span class="privacy-badge">登録不要</span>
     <span class="privacy-badge">入力データは外部送信されません</span>
     <span class="privacy-badge">オフラインでも利用可能</span>
   </div>
+  <p class="year-warning hidden" id="year-warning" role="alert">この端末の日付は、対応している年（${INCOME_YEARS.join('・')}年）より後です。表示される金額は古い可能性があります。</p>
   <form id="sim-form" novalidate>
+    <div class="field">
+      <label for="incomeYear">収入を得る年（1〜12月）</label>
+      <select id="incomeYear" name="incomeYear">
+        ${INCOME_YEARS.map((y) => `<option value="${y}">${y}年（令和${y - 2018}年）</option>`).join('')}
+      </select>
+    </div>
     <div class="field">
       <label for="hourlyWageYen">時給（円）</label>
       <input type="number" id="hourlyWageYen" name="hourlyWageYen" min="0" step="1" required />
@@ -72,7 +89,7 @@ app.innerHTML = `
     <strong>免責事項:</strong>
     本ツールは一般的な試算を簡易に行うものであり、税務・社会保険・法律上の助言に代わるものではありません。
     給与以外の収入（事業・雑所得など）がある場合は判定が異なります。実際の判定は勤務先の規模・雇用契約・扶養状況・各種控除の適用状況等により異なります。
-    ${SOURCE_NOTE}
+    <span id="source-note"></span>
     重要な判断の前には、国税庁・厚生労働省の最新の公表情報、または税理士・社会保険労務士など専門家にご確認ください。
   </div>
   <footer>入力データはこの端末のブラウザ内にのみ保存されます（サーバーへの送信は行いません）。基準日: ${AS_OF}</footer>
@@ -88,6 +105,19 @@ const exportJsonBtn = document.getElementById('export-json') as HTMLButtonElemen
 const importJsonBtn = document.getElementById('import-json') as HTMLButtonElement
 const importFile = document.getElementById('import-file') as HTMLInputElement
 const exportCsvBtn = document.getElementById('export-csv') as HTMLButtonElement
+
+const yearSelect = document.getElementById('incomeYear') as HTMLSelectElement
+const targetYearEl = document.getElementById('target-year') as HTMLParagraphElement
+const sourceNoteEl = document.getElementById('source-note') as HTMLSpanElement
+
+function selectedYear(): IncomeYear {
+  return yearSelect.value === '2027' ? 2027 : 2026
+}
+
+function renderYearTexts(): void {
+  targetYearEl.textContent = `対象: ${yearLabel(selectedYear())}`
+  sourceNoteEl.textContent = sourceNote(selectedYear())
+}
 
 let lastResult: ReturnType<typeof simulate> | null = null
 
@@ -128,7 +158,7 @@ function renderResult(input: SimulatorInput): void {
     return
   }
 
-  const result = simulate(input)
+  const result = simulate(input, selectedYear())
   lastResult = result
   annualIncomeEl.textContent = `想定年収: ${formatYen(result.annualIncomeYen)}（月あたり ${formatYen(
     result.monthlyIncomeYen,
@@ -152,7 +182,7 @@ function renderResult(input: SimulatorInput): void {
 
   const hoursMessage =
     input.hoursPerWeek >= SOCIAL_WEEKLY_HOURS
-      ? `週${input.hoursPerWeek}時間は、社会保険の短時間労働者の加入要件の目安（週${SOCIAL_WEEKLY_HOURS}時間以上）に該当します。従業員51人以上の勤務先で学生でないことなど、他の要件を満たすと加入対象になります。`
+      ? `週${input.hoursPerWeek}時間は、社会保険の短時間労働者の加入要件の目安（週${SOCIAL_WEEKLY_HOURS}時間以上）に該当します。${companySizeNote(result.year)}で学生でないことなど、他の要件を満たすと加入対象になります。`
       : `週${input.hoursPerWeek}時間は、社会保険の短時間労働者の加入要件の目安（週${SOCIAL_WEEKLY_HOURS}時間以上）を下回っています。`
   hoursNoteEl.textContent = `${hoursMessage}いわゆる「106万円の壁」（月額8.8万円の賃金要件）は2026年10月に撤廃されました。`
 
@@ -206,6 +236,18 @@ exportCsvBtn.addEventListener('click', () => {
   a.click()
   URL.revokeObjectURL(url)
 })
+
+yearSelect.addEventListener('change', () => {
+  renderYearTexts()
+  renderResult(readFormInput())
+})
+
+const today = new Date()
+yearSelect.value = String(defaultIncomeYear(today))
+if (isAfterSupportedYears(today)) {
+  document.getElementById('year-warning')?.classList.remove('hidden')
+}
+renderYearTexts()
 
 const savedInput = loadInput() ?? DEFAULT_INPUT
 fillForm(savedInput)

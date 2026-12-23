@@ -58,3 +58,13 @@
 | 106万円の賃金要件撤廃・51人以上 | 日本年金機構 https://www.nenkin.go.jp/oshirase/taisetu/jigyosho/2026/202610/100104.html | 抜粋 | 案内文 |
 
 2026-12-06版の160万円・201万円は令和7年分の金額だったため、169万円・207万円に訂正した。
+
+
+## 追補（2026-12-23）: 2027年分の収入への対応
+検索結果の抜粋で照合した（官公庁サイトは本環境から直接開けない）。**公開前に人間が原典を確認すること（★）**。
+
+| 内容 | 根拠 | 照合の程度 |
+|---|---|---|
+| 給与所得控除の最低保障74万円は令和8・9年分（220万円以下） | 国税庁 https://www.nta.go.jp/publication/pamph/gensen/nencho2026/pdf/102.pdf | 抜粋 |
+| 住民税も74万円（うち5万円は2年間の時限措置） | 総務省 https://www.soumu.go.jp/main_content/001047636.pdf | 抜粋。「2年間」が令和9・10年度分であることは民間・自治体系の説明 |
+| 2027年10月から36人以上 | 日本年金機構 https://www.nenkin.go.jp/service/kounen/info/oshirase/20140627.files/zenkoku202610.pdf 、厚労省特設サイト https://www.mhlw.go.jp/tekiyoukakudai/seido/tanjikan/ | 抜粋 |

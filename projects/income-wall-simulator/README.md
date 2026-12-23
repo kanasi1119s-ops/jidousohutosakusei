@@ -41,6 +41,10 @@ npm test          # ユニットテスト（Vitest）
 npm run test:e2e  # E2Eテスト（Playwright、ビルド＋プレビューサーバーを自動起動）
 ```
 
+## 対象の年
+2026年分・2027年分の給与収入に対応（画面で切り替え）。2028年以降は未対応です。
+公開内容を更新するときは、`public/sw.js` の `CACHE_NAME` も上げてください。
+
 ## データの保存場所
 
 - 入力内容: ブラウザの `localStorage`（キー: `income-wall-simulator:input:v1`）

@@ -1,4 +1,4 @@
-import { THRESHOLDS, type Threshold } from './thresholds'
+import { thresholdsFor, type IncomeYear, type Threshold } from './thresholds'
 
 export interface SimulatorInput {
   hourlyWageYen: number
@@ -16,6 +16,7 @@ export interface ThresholdResult {
 }
 
 export interface SimulationResult {
+  year: IncomeYear
   annualIncomeYen: number
   monthlyIncomeYen: number
   results: ThresholdResult[]
@@ -41,7 +42,7 @@ export function validateInput(input: SimulatorInput): string[] {
   return errors
 }
 
-export function simulate(input: SimulatorInput): SimulationResult {
+export function simulate(input: SimulatorInput, year: IncomeYear): SimulationResult {
   const annualHours = input.hoursPerWeek * input.weeksPerMonth * 12
   const annualWageIncome = input.hourlyWageYen * annualHours
   // 浮動小数点の誤差で境界値の判定がずれないよう、円単位に丸める
@@ -50,7 +51,7 @@ export function simulate(input: SimulatorInput): SimulationResult {
 
   const annualHourlyCapacity = input.hourlyWageYen * input.weeksPerMonth * 12
 
-  const results: ThresholdResult[] = THRESHOLDS.map((threshold) => {
+  const results: ThresholdResult[] = thresholdsFor(year).map((threshold) => {
     const thresholdYen = threshold.manYen * 10000
     const diffYen = thresholdYen - annualIncomeYen
     const status: 'over' | 'under' = diffYen < 0 || (threshold.exclusive === true && diffYen === 0) ? 'over' : 'under'
@@ -72,5 +73,5 @@ export function simulate(input: SimulatorInput): SimulationResult {
     return { threshold, thresholdYen, status, diffYen, maxWeeklyHoursToStayUnder }
   })
 
-  return { annualIncomeYen, monthlyIncomeYen, results }
+  return { year, annualIncomeYen, monthlyIncomeYen, results }
 }

@@ -85,6 +85,7 @@ test('令和8年度改正: 178万円の壁と週20時間の判定が日本語で
 })
 
 test('2026年分の金額と対象年、106万円撤廃の案内が表示される', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-23T12:00:00+09:00'))
   await page.goto('/')
   for (const label of ['119万円の壁', '136万円の壁', '169万円の壁', '207万円の壁']) {
     await expect(page.locator('#result-body')).toContainText(label)
@@ -99,4 +100,39 @@ test('週の労働時間が空欄なら0扱いせずエラーになる', async (
   await page.fill('#hoursPerWeek', '')
   await page.click('button[type="submit"]')
   await expect(page.locator('#errors')).toContainText('週の労働時間')
+})
+
+test('2027年になると2027年分が初期表示され、2026年分にも切り替えられる', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-01-05T12:00:00+09:00'))
+  await page.goto('/')
+  await expect(page.locator('#target-year')).toContainText('対象: 2027年（令和9年）')
+  await expect(page.locator('#result-body')).toContainText('2028年度に課税される分')
+  await expect(page.locator('#hours-note')).toContainText('2027年10月からは36人以上')
+  await expect(page.locator('#year-warning')).toBeHidden()
+
+  await page.selectOption('#incomeYear', '2026')
+  await expect(page.locator('#target-year')).toContainText('対象: 2026年（令和8年）')
+  await expect(page.locator('#result-body')).toContainText('2027年度に課税される分')
+  await expect(page.locator('#hours-note')).toContainText('51人以上の勤務先')
+  await expect(page.locator('#hours-note')).not.toContainText('36人')
+  await expect(page.locator('.disclaimer')).toContainText('2026年（令和8年）')
+})
+
+test('2028年以降の端末では対応外の警告が出る', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2028-01-05T12:00:00+09:00'))
+  await page.goto('/')
+  await expect(page.locator('#year-warning')).toBeVisible()
+  await expect(page.locator('#year-warning')).toContainText('古い可能性')
+})
+
+test('CSVに選んだ対象年が入る', async ({ page }) => {
+  await page.goto('/')
+  await page.selectOption('#incomeYear', '2027')
+  const downloadPromise = page.waitForEvent('download')
+  await page.click('#export-csv')
+  const download = await downloadPromise
+  const fs = await import('node:fs')
+  const text = fs.readFileSync((await download.path())!, 'utf-8')
+  expect(text).toContain('対象年(収入)')
+  expect(text.split('\r\n')[1].endsWith(',2027')).toBe(true)
 })
