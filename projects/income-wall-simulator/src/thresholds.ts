@@ -10,7 +10,7 @@ export interface Threshold {
   exclusive?: boolean
 }
 
-export const AS_OF = '2026-12-23'
+export const AS_OF = '2026-12-24'
 
 /** 対応している「収入を得る年」（1〜12月） */
 export const INCOME_YEARS = [2026, 2027] as const
@@ -65,8 +65,8 @@ export function thresholdsFor(year: IncomeYear): Threshold[] {
       manYen: 130,
       category: 'social',
       description:
-        '配偶者や親などの社会保険の扶養から外れる目安（130万円未満が条件。19歳以上23歳未満は配偶者を除き150万円未満）',
-      confirmed: false,
+        '配偶者や親などの社会保険の扶養から外れる目安（130万円未満が条件。19歳以上23歳未満は配偶者を除き150万円未満、60歳以上や一定の障害がある方は180万円未満）。2026年4月からは、労働条件通知書などの賃金（手当・賞与を含む）から見込む年収で認定される場合があります',
+      confirmed: true,
       exclusive: true,
     },
     {

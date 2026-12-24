@@ -66,6 +66,9 @@ describe('thresholds（令和8年度改正反映）', () => {
     const tax = r.results.find((x) => x.threshold.id === 'income-tax')!
     expect(tax.thresholdYen).toBe(1780000)
     expect(tax.threshold.confirmed).toBe(true)
+    const social = r.results.find((x) => x.threshold.id === 'social-130')!
+    expect(social.threshold.confirmed).toBe(true)
+    expect(social.threshold.description).toContain('180万円未満')
     expect(r.results.map((x) => x.thresholdYen)).toEqual(
       [1190000, 1300000, 1360000, 1690000, 1780000, 2070000],
     )

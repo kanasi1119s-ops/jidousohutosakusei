@@ -68,3 +68,13 @@
 | 給与所得控除の最低保障74万円は令和8・9年分（220万円以下） | 国税庁 https://www.nta.go.jp/publication/pamph/gensen/nencho2026/pdf/102.pdf | 抜粋 |
 | 住民税も74万円（うち5万円は2年間の時限措置） | 総務省 https://www.soumu.go.jp/main_content/001047636.pdf | 抜粋。「2年間」が令和9・10年度分であることは民間・自治体系の説明 |
 | 2027年10月から36人以上 | 日本年金機構 https://www.nenkin.go.jp/service/kounen/info/oshirase/20140627.files/zenkoku202610.pdf 、厚労省特設サイト https://www.mhlw.go.jp/tekiyoukakudai/seido/tanjikan/ | 抜粋 |
+
+
+## 追補（2026-12-24）
+検索結果の抜粋で照合した（nenkin.go.jp は本環境から直接開けない）。**公開前に人間が原典を確認すること（★）**。
+
+| 内容 | 根拠 | 照合の程度 |
+|---|---|---|
+| 130万円未満、60歳以上・障害者は180万円未満、2026年4月からの労働契約内容による認定 | 日本年金機構 https://www.nenkin.go.jp/oshirase/taisetu/jigyosho/2026/202605/0501.html | 抜粋。確定扱いに変更 |
+| 19歳以上23歳未満（配偶者を除く）は150万円未満 | 日本年金機構 https://www.nenkin.go.jp/oshirase/taisetu/2025/202508/0819.html | 抜粋 |
+| 令和9年度与党税制改正大綱（2026-12-18決定）で178万円は変わらない | 民間解説の検索抜粋 https://www.yamada-partners.jp/tax-topics/r081218 ほか | 大綱の原文は未確認。法案成立前 |
