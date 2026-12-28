@@ -197,6 +197,12 @@ form.addEventListener('submit', (e) => {
 
 exportJsonBtn.addEventListener('click', () => {
   const input = readFormInput()
+  // 不正な入力を書き出すと読み込み直せないファイルになるため、先に検証する
+  const errors = validateInput(input)
+  if (errors.length > 0) {
+    errorsEl.textContent = errors.join(' ')
+    return
+  }
   const blob = inputToJsonBlob(input)
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')

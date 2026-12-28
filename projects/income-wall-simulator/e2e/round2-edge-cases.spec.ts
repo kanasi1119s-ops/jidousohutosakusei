@@ -69,3 +69,16 @@ test('壊れたJSONや形式違いのインポートは日本語のエラーに�
     await expect(page.locator('#hourlyWageYen')).toHaveValue('1234')
   }
 })
+
+test('空欄があるときは設定を書き出さず、日本語のエラーを出す', async ({ page }) => {
+  await page.goto('/')
+  await page.fill('#hourlyWageYen', '')
+  let downloaded = false
+  page.on('download', () => {
+    downloaded = true
+  })
+  await page.click('#export-json')
+  await expect(page.locator('#errors')).toContainText('時給')
+  await page.waitForTimeout(300)
+  expect(downloaded).toBe(false)
+})
