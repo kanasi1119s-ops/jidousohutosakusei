@@ -10,3 +10,4 @@
 | 2026-09-23 | income-wall-simulator（年収の壁シミュレーター） | W1 | `projects/income-wall-simulator` | 21/25 | MVP完成 |
 | 2026-12-22 | income-wall-simulator（2026年分へ訂正） | W1 | `projects/income-wall-simulator` | 21/25 | 修正版完成・main未マージ |
 | 2027-01-01 | income-wall-simulator（回帰確認） | W1 | `projects/income-wall-simulator` | 21/25 | v0.3.2 完成・main未マージ |
+| 2027-01-02 | income-wall-simulator（回帰確認） | W1 | `projects/income-wall-simulator` | 21/25 | v0.3.2 完成・main未マージ |
